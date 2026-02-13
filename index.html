@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0b12" />
+  <title>For Nikki ❤️</title>
+  <style>
+    :root {
+      --bg1: #0b0b12;
+      --bg2: #1a0f2a;
+      --pink: #ff4d88;
+      --pink2: #ff7ab6;
+      --text: #ffe8f1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      display: grid;
+      place-items: center;
+      background: radial-gradient(1200px 700px at 20% 15%, #2a1346 0%, transparent 55%),
+                  radial-gradient(1000px 700px at 80% 85%, #3b1230 0%, transparent 55%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      max-width: 500px;
+      width: 90vw;
+      padding: 24px 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 2;
+    }
+
+    .headline {
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .sub {
+      font-size: clamp(16px, 4.2vw, 18px);
+      opacity: 0.95;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    /* Floating hearts */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .h {
+      position: absolute;
+      left: var(--x);
+      top: 110%;
+      width: 14px;
+      height: 14px;
+      transform: rotate(-45deg);
+      opacity: 0.95;
+      animation: floatUp var(--d) linear infinite;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+    }
+
+    .h::before,
+    .h::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: rgba(255, 77, 136, var(--a));
+      border-radius: 50%;
+    }
+
+    .h::before {
+      left: 7px;
+    }
+
+    .h::after {
+      top: -7px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        top: 110%;
+        transform: translateY(0) rotate(-45deg) scale(0.9);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      100% {
+        top: -15%;
+        transform: translateY(-120vh) rotate(-45deg) scale(1.35);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card">
+    <h1 class="headline" id="msg">Happy Valentine’s Day, Nikki 💖</h1>
+    <p class="sub" id="sub">You make my world feel lighter, warmer, and better.</p>
+    <button class="btn" id="btn">💌 Tap for a surprise</button>
+    
+  </div>
+
+  <script>
+  let audioStarted = false;
+  const audio = new Audio("love.mp3");
+  audio.loop = true;
+
+    const hearts = document.getElementById('hearts');
+    function addHeart() {
+      const el = document.createElement('div');
+      el.className = 'h';
+      el.style.setProperty('--x', (Math.random() * 100) + 'vw');
+      el.style.setProperty('--d', (4 + Math.random() * 5) + 's');
+      el.style.setProperty('--a', (0.35 + Math.random() * 0.55).toFixed(2));
+      el.style.transform = `rotate(-45deg) scale(${0.8 + Math.random() * 1.1})`;
+      hearts.appendChild(el);
+      setTimeout(() => el.remove(), 10000);
+    }
+    for (let i = 0; i < 22; i++) setTimeout(addHeart, i * 180);
+    setInterval(addHeart, 320);
+
+    const btn = document.getElementById('btn');
+    const msg = document.getElementById('msg');
+    const sub = document.getElementById('sub');
+
+    const lines = [
+      ["Happy Valentine’s Day, Nikki 💖", "You’re my favorite person — today and always."],
+      ["Nikki, I choose you 💘", "Again. Again. Always."],
+      ["You + Me = Perfect 💝", "I’m lucky I get to love you."],
+      ["My heart is yours ❤️‍🔥", "Thank you for being you."]
+    ];
+    let idx = 0;
+
+    btn.addEventListener('click', () => {
+    if (!audioStarted) {
+      audio.play().catch(e => console.log("Audio play failed:", e));
+      audioStarted = true;
+    }
+
+      idx = (idx + 1) % lines.length;
+      msg.textContent = lines[idx][0];
+      sub.textContent = lines[idx][1];
+      for (let i = 0; i < 18; i++) setTimeout(addHeart, i * 40);
+      btn.textContent = "💞 Tap again";
+      navigator.vibrate?.(40);
+    });
+  </script>
+</body>
+</html>
